@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>KLIPOSS' KUISINE</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <section class="header">
+            <nav>
+                <a href="index.html"><img src="images/kliposs'.png"></a>
+                <div class="nav-links">
+                    <ul>
+                        <li><a href="index.html">HOME</a></li>
+                        <li><a href="about.html">ABOUT</a></li>
+                        <li><a href="recipes.html">RECIPES</a></li>
+                        <li><a href="contact.html">CONTACT</a></li>
+                        <li><a href="dashboard.html">DASHBOARD</a></li>
+                    </ul>
+                </div>
+                <div id="userSection"></div> 
+                
+<script>
+    const loggedInUser = localStorage.getItem("loggedInUser");
+    const loggedInRole = localStorage.getItem("loggedInRole");
+
+    if (loggedInUser) {
+        const userSection = document.getElementById("userSection");
+        userSection.innerHTML = `
+            <span style="color:white; margin-right:10px;">Welcome, ${loggedInUser}</span> 
+            <button id="logoutBtn">Logout</button>
+        `;
+        document.getElementById("logoutBtn").addEventListener("click", () => {
+            localStorage.removeItem("loggedInUser");
+            localStorage.removeItem("loggedInRole");
+            window.location.href = "login.html";
+        });
+    }
+</script>
+            </nav>
+<div class="text-box">
+    <h1 data-i18n="allRecipes"></h1>
+    <p data-i18n="explore"></p>
+</div>
+            <div class="text-box">
+                <h1>Taste the Joy</h1>
+                <p>
+                    Cooking is more than just a routine – it’s a chance to create, connect, and share the flavors that make life richer.<br> Whether you’re trying a classic family recipe or experimenting with something new, you’ll find dishes here that make you smile,<br> because after all, Calories Don’t Count When You’re Smiling. So, tie on that apron, heat up the stove, and let’s make every meal a little celebration.
+                </p>
+                <a href="recipes.html" class="hero-btn">Let's get cooking</a>
+            </div>
+        </section>
+        <section class="recipes">
+            <h1>OUR TASTY RECIPES</h1>
+            <p>preview some of our tastiest recipes</p>
+             <div class="recipe-grid">
+        <div class="recipe-card">
+            <img src="images/smash.jpg" alt="smashburger">
+            <h2>Smash Burgers</h2>
+            <p>This smash burger recipe makes super juicy burgers with crispy edges.</p>
+            <a href="recipes.html" class="recipe-btn">View Recipe</a>
+        </div>
+
+        <div class="recipe-card">
+            <img src="images/crispychick.jpg" alt="crispychick">
+            <h2>Crispy Baked Chicken Wings</h2>
+            <p>crispy baked chicken wings with garlic butter and paprika.</p>
+            <a href="recipes.html" class="recipe-btn">View Recipe</a>
+        </div>
+
+        <div class="recipe-card">
+            <img src="images/chicagopizza.jpg" alt="chicagopizza">
+            <h2>chicago deep-dish pizza</h2>
+            <p>the real and unique chicago deep-dish pizza.</p>
+            <a href="recipes.html" class="recipe-btn">View Recipe</a>
+        </div>
+    </div>
+        </section>
+        <script>
+
+    if (loggedInUser) {
+        const userSection = document.getElementById("userSection");
+        userSection.innerHTML = `
+            <span style="color:white; margin-right:10px;">Welcome, ${loggedInUser}</span>
+            <button id="logoutBtn">Logout</button>
+        `;
+        document.getElementById("logoutBtn").addEventListener("click", () => {
+            localStorage.removeItem("loggedInUser");
+            localStorage.removeItem("loggedInRole");
+            window.location.href = "login.html";
+        });
+        if (loggedInRole !== "admin") {
+            const dashboardLink = document.querySelector('a[href="dashboard.html"]');
+            if (dashboardLink) {
+                dashboardLink.parentElement.remove();
+            }
+        }
+    }
+</script>
+
+
+    </body>
+</html>

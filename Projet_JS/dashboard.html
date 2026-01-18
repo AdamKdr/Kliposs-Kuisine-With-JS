@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - KLIPOSS' KUISINE</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <section class="header">
+        <nav>
+            <a href="index.html"><img src="images/kliposs'.png" alt="Logo"></a>
+            <div class="nav-links">
+                <ul>
+                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="recipes.html">RECIPES</a></li>
+                    <li><a href="dashboard.html">DASHBOARD</a></li>
+                </ul>
+            </div>
+        </nav>
+        <div class="text-box">
+            <h1>Dashboard</h1>
+            <p>Overview of your recipes and ingredients</p>
+        </div>
+    </section>
+
+    <section class="kpi-section">
+        <div class="kpi-card" id="totalRecipes">Total Recipes: 0</div>
+        <div class="kpi-card" id="totalIngredients">Total Ingredients: 0</div>
+    </section>
+
+    <section class="charts-section">
+        <canvas id="ingredientsChart"></canvas>
+        <canvas id="recipesChart"></canvas>
+    </section>
+
+    <script src="js/data.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script>
+    const loggedInUser = localStorage.getItem("loggedInUser");
+    const loggedInRole = localStorage.getItem("loggedInRole");
+    if (!loggedInUser) {
+        window.location.href = "login.html";
+    }
+
+    if (loggedInRole !== "admin") {
+        window.location.href = "index.html";
+    }
+</script>
+
+</body>
+</html>

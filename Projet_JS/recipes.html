@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Recipes - KLIPOSS' KUISINE</title>
+    <link rel="stylesheet" href="recipesstyle.css">
+</head>
+<body>
+    <section class="header">
+        <nav>
+            <a href="index.html"><img src="images/kliposs'.png" alt="Kliposs Kuisine Logo"></a>
+            <div class="nav-links">
+                <ul>
+                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="about.html">ABOUT</a></li>
+                    <li><a href="recipes.html">RECIPES</a></li>
+                    <li><a href="contact.html">CONTACT</a></li>
+                    <li><a href="dashboard.html">DASHBOARD</a></li>
+                </ul>
+            </div>
+            <div id="userSection"></div>
+        </nav>
+
+        <div class="text-box">
+            <h1>All Recipes</h1>
+            <p>Discover all our tasty recipes in one place.</p>
+        </div>
+    </section> 
+
+    <section class="recipes">
+        <h1>Our Full Collection</h1>
+        <p>Explore all our delicious recipes.</p>
+        <div id="recipeFormContainer" style="display:none; margin-bottom: 20px;">
+            <h2>Add New Recipe</h2>
+            <input type="text" id="newTitle" placeholder="Title" required><br><br>
+            <textarea id="newDescription" placeholder="Description"></textarea><br><br>
+            <input type="text" id="newImage" placeholder="Image URL (optional)"><br><br>
+            <textarea id="newIngredients" placeholder="Ingredients (comma-separated)"></textarea><br><br>
+            <textarea id="newSteps" placeholder="Steps (comma-separated)"></textarea><br><br>
+            <button id="submitRecipe" data-i18n="submit">Add Recipe</button>
+            <button id="cancelRecipe" data-i18n="cancel">Cancel</button>
+        </div>
+         <div id="recipeContainer"></div>
+    </section>
+    <script src="js/data.js"></script>
+    <script src="js/recipes.js"></script>
+    <script>
+        const loggedInUser = localStorage.getItem("loggedInUser");
+        if (!loggedInUser){
+            window.location.href = "login.html";
+        } else {
+            const userSection = document.getElementById("userSection");
+            userSection.innerHTML =`
+            <span style="color:white; margin-right:10px;">Welcome, ${loggedInUser}</span> <button id="logoutBtn">Logout</button>`
+            ;
+            document.getElementById("logoutBtn").addEventListener("click", () => {
+                localStorage.removeItem("loggedInUser");
+                localStorage.removeItem("loggedInRole");
+                window.location.href = "login.html";
+            });
+        }
+    </script>
+</body>
+</html>
